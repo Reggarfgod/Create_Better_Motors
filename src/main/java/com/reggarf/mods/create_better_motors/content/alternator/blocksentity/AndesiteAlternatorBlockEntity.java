@@ -215,12 +215,7 @@ public class AndesiteAlternatorBlockEntity extends KineticBlockEntity implements
     /* ------------------ HELPERS ------------------ */
 
     public static int getEnergyProductionRate(int rpm) {
-        rpm = Math.abs(rpm);
-        return (int) (
-                CommonConfig.ANDESITE_ALTERNATOR.FE_RPM.get()
-                        * ((double) rpm / 256d)
-                        * CommonConfig.ANDESITE_ALTERNATOR.EFFICIENCY.get()
-        );
+        return CommonConfig.getAlternatorEnergyProduction(CommonConfig.ANDESITE_ALTERNATOR, rpm);
     }
 
     @Override

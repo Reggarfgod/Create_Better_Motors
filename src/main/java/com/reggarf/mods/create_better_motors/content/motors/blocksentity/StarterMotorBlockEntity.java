@@ -290,13 +290,7 @@ public class StarterMotorBlockEntity extends ElectricMotorBlockEntity {
     /* ------------------ HELPERS ------------------ */
 
     public static int getEnergyConsumptionRate(float rpm) {
-        return Math.abs(rpm) > 0
-                ? (int) Math.max(
-                CommonConfig.STARTER_MOTOR.FE_RPM.get()
-                        * (Math.abs(rpm) / 256d),
-                CommonConfig.STARTER_MOTOR.MIN_CONSUMPTION.get()
-        )
-                : 0;
+        return CommonConfig.getMotorEnergyConsumption(CommonConfig.STARTER_MOTOR, rpm);
     }
 
     public boolean setRPM(float rpm) {

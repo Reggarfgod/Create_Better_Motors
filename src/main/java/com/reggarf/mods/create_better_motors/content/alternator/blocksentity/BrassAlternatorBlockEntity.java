@@ -237,12 +237,7 @@ public class BrassAlternatorBlockEntity extends KineticBlockEntity implements IE
     }
 
     public static int getEnergyProductionRate(int rpm) {
-        rpm = Math.abs(rpm);
-        return (int) (
-                CommonConfig.BRASS_ALTERNATOR.FE_RPM.get()
-                        * ((double) rpm / 256d)
-                        * CommonConfig.BRASS_ALTERNATOR.EFFICIENCY.get()
-        );
+        return CommonConfig.getAlternatorEnergyProduction(CommonConfig.BRASS_ALTERNATOR, rpm);
     }
 
     @Override

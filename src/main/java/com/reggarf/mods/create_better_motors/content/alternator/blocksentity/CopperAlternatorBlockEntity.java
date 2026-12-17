@@ -234,12 +234,7 @@ public class CopperAlternatorBlockEntity extends KineticBlockEntity implements I
     }
 
     public static int getEnergyProductionRate(int rpm) {
-        rpm = Math.abs(rpm);
-        return (int) (
-                CommonConfig.COPPER_ALTERNATOR.FE_RPM.get()
-                        * ((double) rpm / 256d)
-                        * CommonConfig.COPPER_ALTERNATOR.EFFICIENCY.get()
-        );
+        return CommonConfig.getAlternatorEnergyProduction(CommonConfig.COPPER_ALTERNATOR, rpm);
     }
 
     @Override

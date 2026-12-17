@@ -290,13 +290,7 @@ public class NioticMotorBlockEntity extends ElectricMotorBlockEntity {
     /* ------------------ HELPERS ------------------ */
 
     public static int getEnergyConsumptionRate(float rpm) {
-        return Math.abs(rpm) > 0
-                ? (int) Math.max(
-                CommonConfig.NIOTIC_MOTOR.FE_RPM.get()
-                        * (Math.abs(rpm) / 256d),
-                CommonConfig.NIOTIC_MOTOR.MIN_CONSUMPTION.get()
-        )
-                : 0;
+        return CommonConfig.getMotorEnergyConsumption(CommonConfig.NIOTIC_MOTOR, rpm);
     }
 
     public boolean setRPM(float rpm) {

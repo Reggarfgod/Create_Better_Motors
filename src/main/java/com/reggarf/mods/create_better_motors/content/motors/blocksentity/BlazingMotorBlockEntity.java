@@ -290,13 +290,7 @@ public class BlazingMotorBlockEntity extends ElectricMotorBlockEntity {
     /* ------------------ HELPERS ------------------ */
 
     public static int getEnergyConsumptionRate(float rpm) {
-        return Math.abs(rpm) > 0
-                ? (int) Math.max(
-                CommonConfig.BLAZING_MOTOR.FE_RPM.get()
-                        * (Math.abs(rpm) / 256d),
-                CommonConfig.BLAZING_MOTOR.MIN_CONSUMPTION.get()
-        )
-                : 0;
+        return CommonConfig.getMotorEnergyConsumption(CommonConfig.BLAZING_MOTOR, rpm);
     }
 
     public boolean setRPM(float rpm) {
