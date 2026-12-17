@@ -80,20 +80,20 @@ side = "BOTH"
 [[dependencies."${mod_id}"]]
 modId="create"
 type="required"
-versionRange="[6.0.8,6.1.0)"
+versionRange="[6.0.10,6.1.0)"
 ordering="AFTER"
 side="BOTH"
 
 [[dependencies."${mod_id}"]]
 modId="createaddition"
 type="required"
-versionRange="[1.5.8,)"
+versionRange="[1.7.2,)"
 ordering="AFTER"
 side="BOTH"
 
 [[dependencies."${mod_id}"]]
 modId="better_lib"
 type="required"
-versionRange="[1.0.103,)"
+versionRange="[1.0.113,)"
 ordering="AFTER"
 side="BOTH"
