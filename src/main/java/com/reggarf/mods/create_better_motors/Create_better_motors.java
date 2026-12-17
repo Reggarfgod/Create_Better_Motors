@@ -3,6 +3,7 @@ package com.reggarf.mods.create_better_motors;
 import com.mojang.logging.LogUtils;
 
 import com.reggarf.mods.create_better_motors.api.MessagePlugin;
+import com.reggarf.mods.create_better_motors.api.WelcomePlugin;
 import com.reggarf.mods.create_better_motors.config.CommonConfig;
 import com.reggarf.mods.create_better_motors.registry.*;
 import com.simibubi.create.foundation.data.CreateRegistrate;
@@ -71,6 +72,7 @@ public class Create_better_motors {
         modContainer.registerConfig(ModConfig.Type.COMMON, CommonConfig.COMMON_CONFIG);
         modEventBus.addListener(RegisterCapabilitiesEvent.class, CFMCapabilities::register);
         MessagePlugin.register();
+        WelcomePlugin.register();
 
     }
 
